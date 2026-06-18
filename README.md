@@ -18,53 +18,227 @@ PSYCHRONIC_RaveLighting.js allows you to add dynamic and customizable lighting e
 
 ## Plugin Commands
 
-- `TurnOnLight`
-- `TurnOffLight`
-- `SetBeamTargetPlayer`
-- `SetBeamTargetEvent`
-- `ClearBeamTarget`
-- `SetFlashlightTargetPlayer`
-- `SetFlashlightTargetEvent`
-- `ClearFlashlightTarget`
-- `AddLightToCharacter`
-- `AddPulsateToCharacter`
-- `AddFlickerToCharacter`
-- `AddFlashlightToCharacter`
-- `AddPhaseToCharacter`
-- `AddFireToCharacter`
-- `AddBeamToCharacter`
-- `RemoveLightFromCharacter`
-- `RemoveAllLightsFromCharacter`
-- `AddCustomLightToCharacter`
+### Turn On Light
+
+- Command: `TurnOnLight`
+- Description: Turns on the light with the specified ID.
+
+Arguments:
+
+- `lightId` (Light ID) - type: number; default: 1: The unique ID of the light you wish to turn on.
+
+### Turn Off Light
+
+- Command: `TurnOffLight`
+- Description: Turns off the light with the specified ID.
+
+Arguments:
+
+- `lightId` (Light ID) - type: number; default: 1: The unique ID of the light you wish to turn off.
+
+### Set Beam Target Player
+
+- Command: `SetBeamTargetPlayer`
+- Description: Make a beam light track the player.
+
+Arguments:
+
+- `lightId` (Light ID) - type: number; default: 1
+
+### Set Beam Target Event
+
+- Command: `SetBeamTargetEvent`
+- Description: Make a beam light track a specific event on the map.
+
+Arguments:
+
+- `lightId` (Light ID) - type: number; default: 1
+- `eventId` (Event ID) - type: number; default: 1: The ID of the event to track.
+
+### Clear Beam Target
+
+- Command: `ClearBeamTarget`
+- Description: Removes any tracking from the specified beam light.
+
+Arguments:
+
+- `lightId` (Light ID) - type: number; default: 1
+
+### Set Flashlight Target Player
+
+- Command: `SetFlashlightTargetPlayer`
+- Description: Make a flashlight light track the player.
+
+Arguments:
+
+- `lightId` (Light ID) - type: number; default: 1
+
+### Set Flashlight Target Event
+
+- Command: `SetFlashlightTargetEvent`
+- Description: Make a flashlight light track a specific event on the map.
+
+Arguments:
+
+- `lightId` (Light ID) - type: number; default: 1
+- `eventId` (Event ID) - type: number; default: 1
+
+### Clear Flashlight Target
+
+- Command: `ClearFlashlightTarget`
+- Description: Removes any tracking from the specified flashlight light.
+
+Arguments:
+
+- `lightId` (Light ID) - type: number; default: 1
+
+### Add Light to Character
+
+- Command: `AddLightToCharacter`
+- Description: Add a standard circular light to an event or player (event ID 0).
+
+Arguments:
+
+- `eventId` (Event ID) - type: number; default: 0: 0 = Player, 1+ = Event ID
+- `lightId` (Light ID) - type: number; default: 1
+- `radius` (Radius) - type: number; default: 300
+- `color` (Color) - type: text; default: #FFFFFF
+- `offsetX` (Offset X) - type: number; default: 0
+- `offsetY` (Offset Y) - type: number; default: 0
+
+### Add Pulsate Light to Character
+
+- Command: `AddPulsateToCharacter`
+- Description: Add a pulsating light to an event or player.
+
+Arguments:
+
+- `eventId` (Event ID) - type: number; default: 0
+- `lightId` (Light ID) - type: number; default: 1
+- `color` (Color) - type: text; default: #FFFFFF
+- `speed` (Speed) - type: number; default: 0.5
+- `minRadius` (Min Radius) - type: number; default: 250
+- `maxRadius` (Max Radius) - type: number; default: 350
+- `offsetX` (Offset X) - type: number; default: 0
+- `offsetY` (Offset Y) - type: number; default: 0
+
+### Add Flicker Light to Character
+
+- Command: `AddFlickerToCharacter`
+- Description: Add a flickering light to an event or player.
+
+Arguments:
+
+- `eventId` (Event ID) - type: number; default: 0
+- `lightId` (Light ID) - type: number; default: 1
+- `radius` (Radius) - type: number; default: 300
+- `color` (Color) - type: text; default: #FFFFFF
+- `interval` (Interval) - type: number; default: 120
+- `offsetX` (Offset X) - type: number; default: 0
+- `offsetY` (Offset Y) - type: number; default: 0
+
+### Add Flashlight to Character
+
+- Command: `AddFlashlightToCharacter`
+- Description: Add a flashlight cone to an event or player.
+
+Arguments:
+
+- `eventId` (Event ID) - type: number; default: 0
+- `lightId` (Light ID) - type: number; default: 1
+- `width` (Width (squares)) - type: number; default: 8
+- `length` (Length (squares)) - type: number; default: 12
+- `color` (Color) - type: text; default: #FFFFFF
+- `offsetX` (Offset X) - type: number; default: 0
+- `offsetY` (Offset Y) - type: number; default: 0
+
+### Add Phase Light to Character
+
+- Command: `AddPhaseToCharacter`
+- Description: Add a color-cycling phase light to an event or player.
+
+Arguments:
+
+- `eventId` (Event ID) - type: number; default: 0
+- `lightId` (Light ID) - type: number; default: 1
+- `radius` (Radius) - type: number; default: 300
+- `speed` (Speed (frames)) - type: number; default: 60
+- `colors` (Colors) - type: text[]; default: ["#FFFFFF","#FF0000"]
+- `offsetX` (Offset X) - type: number; default: 0
+- `offsetY` (Offset Y) - type: number; default: 0
+
+### Add Fire Light to Character
+
+- Command: `AddFireToCharacter`
+- Description: Add a flickering fire light to an event or player.
+
+Arguments:
+
+- `eventId` (Event ID) - type: number; default: 0
+- `lightId` (Light ID) - type: number; default: 1
+- `radius` (Radius) - type: number; default: 300
+- `color` (Color) - type: text; default: #FF6600
+- `flickerSpeed` (Flicker Speed) - type: number; default: 2
+- `minAlpha` (Min Alpha) - type: number; default: 0.5
+- `maxAlpha` (Max Alpha) - type: number; default: 0.9
+- `offsetX` (Offset X) - type: number; default: 0
+- `offsetY` (Offset Y) - type: number; default: 0
+
+### Add Beam Light to Character
+
+- Command: `AddBeamToCharacter`
+- Description: Add a directional beam light to an event or player.
+
+Arguments:
+
+- `eventId` (Event ID) - type: number; default: 0
+- `lightId` (Light ID) - type: number; default: 1
+- `width` (Width (pixels)) - type: number; default: 50
+- `length` (Length (pixels)) - type: number; default: 200
+- `opacity` (Opacity) - type: number; default: 1.0
+- `colorSpeed` (Color Speed) - type: number; default: 0
+- `count` (Beam Count) - type: number; default: 1
+- `spinRate` (Spin Rate) - type: number; default: 0
+- `colors` (Colors) - type: text[]; default: ["#FFFFFF"]
+- `offsetX` (Offset X) - type: number; default: 0
+- `offsetY` (Offset Y) - type: number; default: 0
+
+### Remove Light from Character
+
+- Command: `RemoveLightFromCharacter`
+- Description: Remove a specific light from an event or player.
+
+Arguments:
+
+- `eventId` (Event ID) - type: number; default: 0: 0 = Player, 1+ = Event ID
+- `lightId` (Light ID) - type: number; default: 1: The ID of the light to remove.
+
+### Remove All Lights from Character
+
+- Command: `RemoveAllLightsFromCharacter`
+- Description: Remove all dynamic lights from an event or player.
+
+Arguments:
+
+- `eventId` (Event ID) - type: number; default: 0: 0 = Player, 1+ = Event ID
+
+### Add Custom Light to Character
+
+- Command: `AddCustomLightToCharacter`
+- Description: Add a custom light type (from plugin parameters) to an event or player.
+
+Arguments:
+
+- `eventId` (Event ID) - type: number; default: 0: 0 = Player, 1+ = Event ID
+- `customLightName` (Custom Light Name) - type: text: The name of the custom light type defined in plugin parameters.
+- `lightId` (Light ID) - type: number; default: 1: Base ID for this custom light (sub-lights will use sequential IDs).
 
 ## Parameter Summary
 
 - lightBuffer: Buffer area in pixels around the screen where lights remain active.
 - darknessGamma: Gamma correction value for darkness. Values >1 make darkness stronger.
 - Player Light Settings: Configure a light that follows the player.
-- Custom Light Types: Define custom (possibly multi) light types with their parameters.
-- Enabled: Enable a light that follows the player.
-- Light Type
-- Light ID: Unique ID for the player's light (use for toggle commands).
-- Light Settings: Settings for standard light type.
-- Pulsate Settings: Settings for pulsate light type.
-- Flicker Settings: Settings for flicker light type.
-- Flashlight Settings: Settings for flashlight type.
-- Phase Settings: Settings for phase light type.
-- Fire Settings: Settings for fire light type.
-- Beam Settings: Settings for beam light type.
-- Name: The name of the custom light type. Use this name in event notes.
-- Light Lights: Standard circular lights.
-- Pulsate Lights: Pulsating lights that grow and shrink.
-- Flicker Lights: Flickering lights that change opacity.
-- Flashlight Lights: Cone-shaped flashlight beams.
-- Phase Lights: Lights that cycle through multiple colors.
-- Fire Lights: Flickering fire-like lights.
-- Beam Lights: Directional beam lights.
-- Radius: Radius of the light in pixels.
-- Color: Color of the light (hex format: #RRGGBB).
-- Offset X: Horizontal offset in pixels from the event position.
-- Additional parameters are documented in the plugin header/help text.
+- Custom Light Types: Base ID for this custom light (sub-lights will use sequential IDs).
 
 ## Installation
 
@@ -74,6 +248,8 @@ PSYCHRONIC_RaveLighting.js allows you to add dynamic and customizable lighting e
 4. Configure any plugin parameters or commands listed below.
 
 ## Full Plugin Help
+
+PSYCHRONIC_RaveLighting.js
 
 ### Introduction
 
@@ -471,530 +647,6 @@ Version 1.1.0:
 
 Version 1.0.0:
 - Initial release.
-
-@param lightBuffer
-@type number
-@min 0
-@default 350
-@text Light Buffer Size
-@desc Buffer area in pixels around the screen where lights remain active.
-
-@param darknessGamma
-@type number
-@decimals 2
-@min 0
-@default 0.1
-@text Darkness Gamma
-@desc Gamma correction value for darkness. Values >1 make darkness stronger.
-
-@param Player Light Settings
-@type struct<PlayerLight>
-@default {"Enabled":"false","Light Type":"light","Light Settings":"{}","Pulsate Settings":"{}","Flicker Settings":"{}","Flashlight Settings":"{}","Phase Settings":"{}","Fire Settings":"{}","Beam Settings":"{}"}
-@text Player Light Settings
-@desc Configure a light that follows the player.
-
-@param Custom Light Types
-@type struct<CustomLight>[]
-@default []
-@text Custom Light Types
-@desc Define custom (possibly multi) light types with their parameters.
-
-@command TurnOnLight
-@text Turn On Light
-@desc Turns on the light with the specified ID.
-
-@arg lightId
-@type number
-@default 1
-@text Light ID
-@desc The unique ID of the light you wish to turn on.
-
-@command TurnOffLight
-@text Turn Off Light
-@desc Turns off the light with the specified ID.
-
-@arg lightId
-@type number
-@default 1
-@text Light ID
-@desc The unique ID of the light you wish to turn off.
-
-@command SetBeamTargetPlayer
-@text Set Beam Target Player
-@desc Make a beam light track the player.
-@arg lightId
-@type number
-@default 1
-@text Light ID
-
-@command SetBeamTargetEvent
-@text Set Beam Target Event
-@desc Make a beam light track a specific event on the map.
-@arg lightId
-@type number
-@default 1
-@text Light ID
-
-@arg eventId
-@type number
-@default 1
-@text Event ID
-@desc The ID of the event to track.
-
-@command ClearBeamTarget
-@text Clear Beam Target
-@desc Removes any tracking from the specified beam light.
-@arg lightId
-@type number
-@default 1
-@text Light ID
-
-@command SetFlashlightTargetPlayer
-@text Set Flashlight Target Player
-@desc Make a flashlight light track the player.
-@arg lightId
-@type number
-@default 1
-@text Light ID
-
-@command SetFlashlightTargetEvent
-@text Set Flashlight Target Event
-@desc Make a flashlight light track a specific event on the map.
-@arg lightId
-@type number
-@default 1
-@text Light ID
-
-@arg eventId
-@type number
-@default 1
-@text Event ID
-
-@command ClearFlashlightTarget
-@text Clear Flashlight Target
-@desc Removes any tracking from the specified flashlight light.
-@arg lightId
-@type number
-@default 1
-@text Light ID
-
-@command AddLightToCharacter
-@text Add Light to Character
-@desc Add a standard circular light to an event or player (event ID 0).
-
-@arg eventId
-@type number
-@min 0
-@default 0
-@text Event ID
-@desc 0 = Player, 1+ = Event ID
-
-@arg lightId
-@type number
-@default 1
-@text Light ID
-
-@arg radius
-@type number
-@min 1
-@default 300
-@text Radius
-
-@arg color
-@type text
-@default #FFFFFF
-@text Color
-
-@arg offsetX
-@type number
-@min -9999
-@max 9999
-@default 0
-@text Offset X
-
-@arg offsetY
-@type number
-@min -9999
-@max 9999
-@default 0
-@text Offset Y
-
-@command AddPulsateToCharacter
-@text Add Pulsate Light to Character
-@desc Add a pulsating light to an event or player.
-
-@arg eventId
-@type number
-@min 0
-@default 0
-@text Event ID
-
-@arg lightId
-@type number
-@default 1
-@text Light ID
-
-@arg color
-@type text
-@default #FFFFFF
-@text Color
-
-@arg speed
-@type number
-@decimals 2
-@min 0.01
-@default 0.5
-@text Speed
-
-@arg minRadius
-@type number
-@min 1
-@default 250
-@text Min Radius
-
-@arg maxRadius
-@type number
-@min 1
-@default 350
-@text Max Radius
-
-@arg offsetX
-@type number
-@min -9999
-@max 9999
-@default 0
-@text Offset X
-
-@arg offsetY
-@type number
-@min -9999
-@max 9999
-@default 0
-@text Offset Y
-
-@command AddFlickerToCharacter
-@text Add Flicker Light to Character
-@desc Add a flickering light to an event or player.
-
-@arg eventId
-@type number
-@min 0
-@default 0
-@text Event ID
-
-@arg lightId
-@type number
-@default 1
-@text Light ID
-
-@arg radius
-@type number
-@min 1
-@default 300
-@text Radius
-
-@arg color
-@type text
-@default #FFFFFF
-@text Color
-
-@arg interval
-@type number
-@min 1
-@default 120
-@text Interval
-
-@arg offsetX
-@type number
-@min -9999
-@max 9999
-@default 0
-@text Offset X
-
-@arg offsetY
-@type number
-@min -9999
-@max 9999
-@default 0
-@text Offset Y
-
-@command AddFlashlightToCharacter
-@text Add Flashlight to Character
-@desc Add a flashlight cone to an event or player.
-
-@arg eventId
-@type number
-@min 0
-@default 0
-@text Event ID
-
-@arg lightId
-@type number
-@default 1
-@text Light ID
-
-@arg width
-@type number
-@min 1
-@default 8
-@text Width (squares)
-
-@arg length
-@type number
-@min 1
-@default 12
-@text Length (squares)
-
-@arg color
-@type text
-@default #FFFFFF
-@text Color
-
-@arg offsetX
-@type number
-@min -9999
-@max 9999
-@default 0
-@text Offset X
-
-@arg offsetY
-@type number
-@min -9999
-@max 9999
-@default 0
-@text Offset Y
-
-@command AddPhaseToCharacter
-@text Add Phase Light to Character
-@desc Add a color-cycling phase light to an event or player.
-
-@arg eventId
-@type number
-@min 0
-@default 0
-@text Event ID
-
-@arg lightId
-@type number
-@default 1
-@text Light ID
-
-@arg radius
-@type number
-@min 1
-@default 300
-@text Radius
-
-@arg speed
-@type number
-@min 1
-@default 60
-@text Speed (frames)
-
-@arg colors
-@type text[]
-@default ["#FFFFFF","#FF0000"]
-@text Colors
-
-@arg offsetX
-@type number
-@min -9999
-@max 9999
-@default 0
-@text Offset X
-
-@arg offsetY
-@type number
-@min -9999
-@max 9999
-@default 0
-@text Offset Y
-
-@command AddFireToCharacter
-@text Add Fire Light to Character
-@desc Add a flickering fire light to an event or player.
-
-@arg eventId
-@type number
-@min 0
-@default 0
-@text Event ID
-
-@arg lightId
-@type number
-@default 1
-@text Light ID
-
-@arg radius
-@type number
-@min 1
-@default 300
-@text Radius
-
-@arg color
-@type text
-@default #FF6600
-@text Color
-
-@arg flickerSpeed
-@type number
-@decimals 2
-@min 0.1
-@default 2
-@text Flicker Speed
-
-@arg minAlpha
-@type number
-@decimals 2
-@min 0
-@max 1
-@default 0.5
-@text Min Alpha
-
-@arg maxAlpha
-@type number
-@decimals 2
-@min 0
-@max 1
-@default 0.9
-@text Max Alpha
-
-@arg offsetX
-@type number
-@min -9999
-@max 9999
-@default 0
-@text Offset X
-
-@arg offsetY
-@type number
-@min -9999
-@max 9999
-@default 0
-@text Offset Y
-
-@command AddBeamToCharacter
-@text Add Beam Light to Character
-@desc Add a directional beam light to an event or player.
-
-@arg eventId
-@type number
-@min 0
-@default 0
-@text Event ID
-
-@arg lightId
-@type number
-@default 1
-@text Light ID
-
-@arg width
-@type number
-@min 1
-@default 50
-@text Width (pixels)
-
-@arg length
-@type number
-@min 1
-@default 200
-@text Length (pixels)
-
-@arg opacity
-@type number
-@decimals 2
-@min 0
-@max 1
-@default 1.0
-@text Opacity
-
-@arg colorSpeed
-@type number
-@min 0
-@default 0
-@text Color Speed
-
-@arg count
-@type number
-@min 1
-@default 1
-@text Beam Count
-
-@arg spinRate
-@type number
-@decimals 2
-@default 0
-@text Spin Rate
-
-@arg colors
-@type text[]
-@default ["#FFFFFF"]
-@text Colors
-
-@arg offsetX
-@type number
-@min -9999
-@max 9999
-@default 0
-@text Offset X
-
-@arg offsetY
-@type number
-@min -9999
-@max 9999
-@default 0
-@text Offset Y
-
-@command RemoveLightFromCharacter
-@text Remove Light from Character
-@desc Remove a specific light from an event or player.
-
-@arg eventId
-@type number
-@min 0
-@default 0
-@text Event ID
-@desc 0 = Player, 1+ = Event ID
-
-@arg lightId
-@type number
-@default 1
-@text Light ID
-@desc The ID of the light to remove.
-
-@command RemoveAllLightsFromCharacter
-@text Remove All Lights from Character
-@desc Remove all dynamic lights from an event or player.
-
-@arg eventId
-@type number
-@min 0
-@default 0
-@text Event ID
-@desc 0 = Player, 1+ = Event ID
-
-@command AddCustomLightToCharacter
-@text Add Custom Light to Character
-@desc Add a custom light type (from plugin parameters) to an event or player.
-
-@arg eventId
-@type number
-@min 0
-@default 0
-@text Event ID
-@desc 0 = Player, 1+ = Event ID
-
-@arg customLightName
-@type text
-@default
-@text Custom Light Name
-@desc The name of the custom light type defined in plugin parameters.
-
-@arg lightId
-@type number
-@default 1
-@text Light ID
-@desc Base ID for this custom light (sub-lights will use sequential IDs).
 
 ## Source
 
